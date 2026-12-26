@@ -7,41 +7,45 @@ kurs Programowanie, Politechnika Warszawska*/
 //#include <stdafx.h>
 #include <iostream> //czytanie i drukowanie (cin, cout)
 #include <cstdlib> //funkcja system
-#include <string> //możliwość deklarowania stringów
-#include <cmath>  //dodaje bardziej zaawansowane operacje arytmetyczne
+#include <algorithm> //max
 
 using namespace std; //przestrzeń std
 
 const int a = 10;
-int i, j, k, liczba = 1;
 double A[a][a];
 
-int main(int argc, char *argv[])
+int main()
 {
 
 	cout << "uzupelnienie tablicy wartosciami o 1 wieksze od poprzedniej po skosie od prawego gornego rogu" << endl;
-	for (k=2*(a-1); k>=0;k--)
+	int liczba = 1;
+	// Na jednej przekątnej różnica j - i jest stała.
+	for (int skos = a - 1; skos > -a; --skos)
 	{
-		for (i = 0; i < a; i++)
+		int i = max(0, -skos);
+		int j = max(0, skos);
+		while (i < a && j < a)
 		{
-			for (j = 0; j <= (a-1) ; j++)
-				if (j == i + k - (a-1))
-					A[i][j] = liczba++;
+			A[i][j] = liczba++;
+			++i;
+			++j;
 		}
-
 	}
 
-
+#ifdef _WIN32
 	system("pause");
+#endif
 
-	for (i = 0; i < a; i++)
+	for (int i = 0; i < a; i++)
 	{
-		for (j = 0; j < a; j++)
+		for (int j = 0; j < a; j++)
 			cout << A[i][j] << "\t";
 		cout << endl;
 	}
 
+#ifdef _WIN32
 	system("pause");
+#endif
 
 	return 0;
 }
