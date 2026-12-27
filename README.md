@@ -18,6 +18,6 @@ g++ -std=c++17 -Wall -Wextra -finput-charset=CP1250 Leligdowicz_z3_v0.1.cpp -o b
 ./bin/wyrazy.exe
 ```
 
-Podaj wyrazy rozdzielone spacjami i zakończ pierwszą serię słowem `end`. Następnie wybierz limit od 5 do 10 wyrazów. Drugą serię też można skrócić słowem `end`.
+Podaj wyrazy rozdzielone spacjami i zakończ pierwszą serię słowem `end`. Następnie wybierz limit od 5 do 10 wyrazów. Wpisz liczbę jako osobny wyraz. Po błędnym wpisie, np. `5abc`, program ponowi pytanie. Drugą serię też można skrócić słowem `end`.
 
 Dla danych `a las ss end 5 kot oo end` najkrótszy wyraz ma długość 1, a dwa wyrazy kończą się parą identycznych liter. Program porównuje bajty, więc do ćwiczenia używaj liter bez znaków diakrytycznych. Plik źródłowy zachowuje kodowanie Windows-1250.
